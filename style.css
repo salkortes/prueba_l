@@ -1,0 +1,174 @@
+/* === GLOBAL === */
+* {
+  box-sizing: border-box; /* Incluye padding y border dentro del ancho total del elemento */
+}
+
+body {
+  font-family: "Consolas", "Courier New", monospace; /* Fuente estilo consola retro */
+  background-color: #000; /* Fondo negro total */
+  color: #00ff88; /* Texto verde fosforito muy molón */
+  margin: 40px auto; /* Margen vertical y centrado horizontal */
+  max-width: 900px; /* Ancho máximo del contenido */
+  padding: 20px; /* Espaciado interno */
+  line-height: 1.6; /* Altura de línea para mejor legibilidad */
+}
+
+/* Efecto sutil tipo Matrix con líneas verdes verticales, creo que le da frescura y livianidad a la web */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    rgba(0, 255, 0, 0.05) 0px,
+    rgba(0, 255, 0, 0.05) 1px,
+    transparent 2px
+  );
+  pointer-events: none; /* No bloquea clics ni interacción */
+}
+
+/* === HEADER === */
+header {
+  text-align: center; /* Centra el contenido del header */
+  margin-bottom: 30px; /* Espacio inferior */
+}
+
+header h1 {
+  font-size: 1.8rem; /* Tamaño grande para el título */
+  color: #baefd6; /* Color azul verdoso claro */
+  text-shadow: 0 0 15px #00ff88; /* Brillo verde alrededor del texto */
+  letter-spacing: 1px; /* Espaciado entre letras */
+}
+
+#reloj, #contador {
+  color: #baefd6; /* Mismo tono que el título */
+  text-shadow: 0 0 8px #00ff88; /* Brillo más sutil */
+  font-size: 1rem; /* Tamaño estándar */
+}
+
+#contador {
+  margin-top: 5px; /* Separación superior */
+  cursor: pointer; /* Cursor tipo mano al pasar por encima */
+}
+
+/* === SECCIONES === */
+section {
+  margin-bottom: 40px; /* Espacio entre secciones */
+  overflow: hidden; /* Evita colapso de márgenes */
+  padding-top: 1px; /* Empuje visual mínimo */
+  background: transparent; /* Fondo transparente */
+}
+
+section h2 {
+  color: #00e676; /* Verde más claro para títulos */
+  border-left: 4px solid #00ff88; /* Línea decorativa a la izquierda */
+  padding-left: 8px; /* Separación del texto respecto al borde */
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+
+/* === FORMULARIOS === */
+label {
+  display: block; /* Ocupa toda la línea */
+  margin-top: 10px; /* Separación superior */
+}
+
+input, textarea {
+  width: 100%; /* Ocupan todo el ancho disponible */
+  background: #001a0d; /* Fondo verde oscuro */
+  color: #00ff88; /* Texto verde brillante */
+  border: 1px solid #00ff88; /* Borde verde */
+  border-radius: 4px; /* Bordes redondeados */
+  padding: 8px; /* Espaciado interno */
+  margin-top: 5px; /* Separación respecto al label */
+  font-family: "Consolas", monospace; /* Fuente tipo terminal */
+}
+
+input:focus, textarea:focus {
+  outline: none; /* Elimina borde por defecto */
+  box-shadow: 0 0 10px #00ff88; /* Brillo al enfocar */
+}
+
+/* === BOTONES === */
+button {
+  background: #002910; /* Verde muy oscuro , casi negro */
+  color: #00ff88; /* Texto verde brillante */
+  border: 1px solid #00ff88; /* Borde verde */
+  border-radius: 4px; /* Bordes redondeados */
+  padding: 8px 14px; /* Espaciado interno */
+  margin-top: 8px; /* Separación superior */
+  cursor: pointer; /* Cursor tipo mano */
+  font-family: "Consolas", monospace;
+  transition: background 0.2s, transform 0.1s; /* Transiciones suaves, casi a 0 , evitamos brusquedad, suave! */
+}
+
+button:hover {
+  background: #004d26; /* Verde más claro al pasar el ratón por encima*/
+}
+
+button:active {
+  transform: scale(0.97); /* Efecto de presión al hacer clic */
+}
+
+/* === LISTA DE EVENTOS === */
+#lista-eventos, #lista-resultados {
+  list-style: none; /* Sin viñetas */
+  padding: 0;
+  margin-top: 15px;
+}
+
+.evento-item {
+  background: #001a0d; /* Fondo verde oscuro */
+  border: 1px solid #00ff88; /* Borde verde brillante */
+  border-radius: 6px; /* Bordes redondeados */
+  margin: 8px 0; /* Separación entre eventos */
+  padding: 10px 14px; /* Espaciado interno */
+  display: flex; /* Distribución horizontal */
+  justify-content: space-between; /* Espacio entre contenido y acciones */
+  align-items: center; /* Alineación vertical centrada */
+  box-shadow: 0 0 10px #00ff8844; /* Sombra suave */
+  transition: transform 0.2s; /* Transición al hacer hover */
+}
+
+.evento-item:hover {
+  transform: translateY(-2px); /* Efecto de elevación */
+  box-shadow: 0 0 14px #00ff88; /* Sombra más intensa */
+}
+
+/* === CHECKBOXES === */
+input[type="checkbox"].seleccionar-evento {
+  accent-color: #00ff88; /* Color personalizado del checkbox */
+  width: 16px;
+  height: 16px;
+}
+
+/* === ACCIONES (botones de eliminar, editar, etc.) === */
+.acciones button {
+  background: transparent; /* Sin fondo */
+  border: none; /* Sin borde */
+  color: #00ff88; /* Verde brillante */
+  font-size: 1.2rem; /* Tamaño grande para íconos */
+  padding: 4px;
+}
+
+.acciones button:hover {
+  color: #66ffb3; /* Verde más claro al pasar el ratón */
+}
+
+/* === FOOTER === */
+footer {
+  text-align: center; /* Centrado */
+  font-size: 0.9rem; /* Tamaño pequeño */
+  color: #00aa55; /* Verde apagado */
+  border-top: 1px solid #004d26; /* Línea superior */
+  padding-top: 15px;
+  margin-top: 40px;
+}
+
+#panel-estado {
+  margin-top: 8px;
+  text-align: center;
+  color: #00ff88;
+  font-family: "Consolas", monospace;
+  text-shadow: 0 0 8px #00ff88;
+  font-size: 1rem;
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Agenda personal para la correcta gestión de tiempos</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="dom.js"></script>
+</head>
+
+<body> 
+
+  <header>
+    <h1>Agenda personal algo cutre, pero iremos mejorando</h1>
+    <div id="panel-estado">
+      <span id="reloj"></span> | <span id="contador"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="gestionar-evento">
+      <h2>Crear o editar evento</h2>
+
+      <label for="nombre-evento">Nombre del evento:</label>
+      <input type="text" id="nombre-evento" placeholder="Nombre de la reunión o evento">
+
+      <label for="fecha-evento">Fecha:</label>
+      <input type="date" id="fecha-evento">
+
+      <label for="hora-evento">Hora:</label>
+      <input type="time" id="hora-evento">
+
+      <label for="descripcion-evento">Descripción:</label>
+      <textarea id="descripcion-evento" rows="3" placeholder="Detalles o notas."></textarea>
+
+      <div style="margin-top:10px;">
+        <button id="btn-crear">Añadir evento</button>
+        <button id="btn-actualizar" style="display:none;">Actualizar evento</button>
+      </div>
+
+      <h3 style="margin-top:14px;">Eventos actuales</h3>
+      <ul id="lista-eventos"></ul>
+    </section>
+
+    <section id="consultar-eventos">
+      <h2>Consultar eventos</h2>
+
+      <label for="buscar-texto">Buscar por texto (nombre o descripción):</label>
+      <input type="text" id="buscar-texto" placeholder="Escribe texto y pulsa Buscar">
+
+      <label for="buscar-fecha">Filtrar por fecha:</label>
+      <input type="date" id="buscar-fecha">
+
+      <div style="margin-top:8px;">
+        <button id="btn-buscar">Buscar</button>
+        <button id="btn-reset-busqueda">Restablecer búsqueda</button>
+      </div>
+
+      <h4 style="margin-top:12px;">Resultados de búsqueda</h4>
+      <ul id="lista-resultados"></ul>
+    </section>
+
+    <section id="eliminar-evento">
+      <h2>Gestión global</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btn-eliminar-seleccionados">Eliminar seleccionados</button>
+        <button id="btn-eliminar-todos">Eliminar todos</button>
+      </div>
+      <p style="margin-top:8px; font-size:0.9rem; color:#555;">
+        Puedes eliminar eventos individualmente (desde el menú contextual) , seleccionarlos con el checkbox y eliminarlos en grupo, o limpiar toda la agenda si es necesario.
+      </p>
+      <br>
+      Sky is the limit!
+    </section>
+  </main>
+
+  <footer>
+    <p>Todos los derechos reservados © 2025 - Salvador Cortés</p>
+  </footer>
+
+</body>
+</html>
